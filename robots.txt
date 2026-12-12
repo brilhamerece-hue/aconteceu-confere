@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aconteceuconfere.com.br/sitemap.xml

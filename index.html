@@ -9,6 +9,54 @@
     <meta name="robots" content="index, follow" />
     <title>Aconteceu, Confere? — Notícias, blog e checagem de fake news</title>
     <meta name="description" content="Aconteceu, Confere? Notícias de geral, política, esporte, curiosidades e saúde — e a editoria É Fake?, só para desmentir fake news antes de você compartilhar." />
+    <link rel="canonical" href="https://aconteceuconfere.com.br/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aconteceu, Confere?" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Aconteceu, Confere? — Notícias, blog e checagem de fake news" />
+    <meta property="og:description" content="Notícias de geral, política, esporte, curiosidades e saúde — e a editoria É Fake?, só para desmentir fake news antes de você compartilhar. Aconteceu virou notícia." />
+    <meta property="og:url" content="https://aconteceuconfere.com.br/" />
+    <meta property="og:image" content="https://aconteceuconfere.com.br/assets/apresentadora-virtual-aconteceu-confere.webp" />
+    <meta property="og:image:alt" content="Lívia, repórter virtual do Aconteceu, Confere?, segurando o microfone Conferido da redação" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aconteceu, Confere? — Notícias, blog e checagem de fake news" />
+    <meta name="twitter:description" content="Aconteceu virou notícia: geral, política, esporte, curiosidades, saúde e checagem de fake news com fonte citada." />
+    <meta name="twitter:image" content="https://aconteceuconfere.com.br/assets/apresentadora-virtual-aconteceu-confere.webp" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://aconteceuconfere.com.br/#website",
+          "url": "https://aconteceuconfere.com.br/",
+          "name": "Aconteceu, Confere?",
+          "alternateName": "Aconteceu virou notícia",
+          "description": "Portal brasileiro de notícias e blog: geral, política, esporte, curiosidades e saúde, com uma seção dedicada a desmentir fake news.",
+          "inLanguage": "pt-BR",
+          "publisher": { "@id": "https://aconteceuconfere.com.br/#organizacao" }
+        },
+        {
+          "@type": "NewsMediaOrganization",
+          "@id": "https://aconteceuconfere.com.br/#organizacao",
+          "name": "Aconteceu, Confere?",
+          "url": "https://aconteceuconfere.com.br/",
+          "slogan": "Aconteceu virou notícia",
+          "email": "brilhamerece@gmail.com",
+          "logo": "https://aconteceuconfere.com.br/assets/apresentadora-virtual-aconteceu-confere.webp",
+          "editor": { "@type": "Person", "name": "Zé Carlos" },
+          "sameAs": [
+            "https://www.youtube.com/@AconteceuConfere",
+            "https://www.instagram.com/brilhar.e.merecer/",
+            "https://www.tiktok.com/@akasaesua8"
+          ],
+          "publishingPrinciples": "https://aconteceuconfere.com.br/#/sobre",
+          "correctionsPolicy": "https://aconteceuconfere.com.br/#/sobre",
+          "ethicsPolicy": "https://aconteceuconfere.com.br/#/sobre"
+        }
+      ]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
@@ -44,6 +92,9 @@
       .topstrip{ background:var(--navy); color:#cfd9e8; font-size:.78rem; }
       .topstrip .wrap{ display:flex; justify-content:space-between; gap:12px; padding-top:7px; padding-bottom:7px; flex-wrap:wrap; }
       .topstrip strong{ color:#fff; }
+      .top-links{ display:inline-flex; gap:4px; flex-wrap:wrap; align-items:center; }
+      .top-links a{ color:#cfd9e8; text-decoration:none; font-weight:700; padding:4px 8px; border-radius:999px; }
+      .top-links a:hover{ color:#fff; background:rgba(255,255,255,.12); text-decoration:underline; }
 
       /* ---------- Masthead / logo ---------- */
       .masthead{ background:var(--paper); border-bottom:3px solid var(--ink); }
@@ -164,6 +215,10 @@
       .verdict-mini{ display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-top:1px solid var(--line); }
       .verdict-mini:first-of-type{ border-top:0; }
       .verdict-mini p{ margin:0; font-size:.9rem; line-height:1.45; }
+      a.verdict-mini{ text-decoration:none; color:inherit; }
+      a.verdict-mini:hover p{ text-decoration:underline; }
+      .verdict-mini .vm-link{ display:block; margin-top:4px; font-size:.8rem; font-weight:800; color:var(--red); }
+      .hero-credit{ margin-top:10px; font-size:.78rem; color:var(--muted); line-height:1.45; }
       .stamp{ flex:0 0 auto; font-size:.66rem; font-weight:900; letter-spacing:.05em; padding:4px 8px; border-radius:6px; text-transform:uppercase; }
       .stamp.fake{ background:var(--red); color:#fff; } .stamp.ok{ background:var(--green); color:#fff; } .stamp.warn{ background:var(--yellow); color:#3a2c00; }
 
@@ -404,17 +459,15 @@
 
       /* ---------- Product pop-ups ---------- */
       .pop{ position:fixed; z-index:70; bottom:calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        width:288px; max-width:calc(100vw - 24px); background:var(--paper); color:var(--ink);
+        width:272px; max-width:calc(100vw - 24px); background:var(--paper); color:var(--ink);
         border:1px solid var(--line); border-radius:16px; box-shadow:0 18px 44px rgba(5,10,20,.28); overflow:hidden;
         opacity:0; transform:translateY(14px); pointer-events:none; transition:opacity .25s ease, transform .25s ease; }
       .pop.show{ opacity:1; transform:none; pointer-events:auto; }
       @media (prefers-reduced-motion: reduce){ .pop{ transition:none; transform:none; } }
-      .pop.right{ right:14px; } .pop.left{ left:14px; }
-      .pop[data-size="2"]{ width:318px; } .pop[data-size="3"]{ width:348px; } .pop[data-size="4"]{ width:372px; }
+      .pop.right{ right:14px; }
       .pop .pop-ad{ position:absolute; top:8px; left:10px; z-index:2; font-size:.62rem; font-weight:800; letter-spacing:.12em;
         text-transform:uppercase; color:#fff; background:rgba(5,10,20,.55); padding:3px 8px; border-radius:999px; }
-      .pop img{ width:100%; height:118px; object-fit:contain; background:#fff; padding:10px 10px 2px; }
-      .pop[data-size="3"] img, .pop[data-size="4"] img{ height:148px; }
+      .pop img{ width:100%; height:96px; object-fit:contain; background:#fff; padding:10px 10px 2px; }
       .pop-close{ position:absolute; top:6px; right:6px; z-index:2; appearance:none; border:0; cursor:pointer;
         width:36px; height:36px; border-radius:50%; background:rgba(5,10,20,.55); color:#fff; font-size:1rem; line-height:1; }
       .pop-close:hover{ background:rgba(5,10,20,.8); }
@@ -423,7 +476,6 @@
       .pop-store.shopee{ color:#ee4d2d; } .pop-store.tiktok{ color:var(--ink); }
       .pop-pitch{ font-weight:800; font-size:.92rem; color:var(--green); }
       .pop-body h3{ margin:0; font-size:1rem; line-height:1.3; }
-      .pop[data-size="4"] .pop-body h3{ font-size:1.1rem; }
       .pop-body p{ margin:0; font-size:.86rem; color:var(--muted); line-height:1.45; }
       .pop-price{ font-weight:900; font-size:1.05rem; }
       .pop-price small{ font-weight:600; font-size:.74rem; color:var(--muted); }
@@ -568,7 +620,7 @@
     <div class="topstrip">
       <div class="wrap">
         <span><strong>Sábado, 12 de dezembro de 2026</strong> · São Paulo, Brasil</span>
-        <span>Notícia boa é notícia <strong>conferida</strong>.</span>
+        <span class="top-links" aria-label="Páginas do site"><a href="#/sobre">Sobre</a><a href="#/contato">Contato</a><a href="#/privacidade">Privacidade</a></span>
       </div>
     </div>
 
@@ -634,6 +686,7 @@
             <h1>Palmeiras a dois passos do título mundial: hoje tem Mamelodi, depois pode vir o PSG</h1>
             <p>Depois de vencer o Toluca no Catar, o Verdão joga neste sábado, às 14h, pela Copa Challenger. Se passar, encara o Paris Saint-Germain na final de quarta.</p>
             <div class="meta"><span>12 de dezembro de 2026</span><span>Redação Aconteceu, Confere?</span><span>Leitura de 3 min</span></div>
+            <p class="hero-credit">Foto ilustrativa de banco de imagens livre de direitos, escolhida pela redação — não é foto do jogo de hoje.</p>
           </div>
         </a>
 
@@ -649,9 +702,9 @@
           </div>
           <div class="side-box">
             <h3 style="color:var(--green)">Checagem rápida</h3>
-            <div class="verdict-mini"><span class="stamp fake">É fake</span><p>“Água com limão em jejum emagrece sozinha” — nenhum alimento isolado faz isso.</p></div>
-            <div class="verdict-mini"><span class="stamp warn">Desconfie</span><p>Print de conversa “provando” uma notícia: print se monta e se recorta fácil.</p></div>
-            <div class="verdict-mini"><span class="stamp ok">É verdade</span><p>Banco nunca pede sua senha por link de mensagem. Quem pede é golpe.</p></div>
+            <a class="verdict-mini" href="#/noticia/sono-agua-e-movimento-3-habitos-de-saude"><span class="stamp fake">É fake</span><p>“Água com limão em jejum emagrece sozinha” — nenhum alimento isolado faz isso.<span class="vm-link">Ler a matéria de saúde →</span></p></a>
+            <a class="verdict-mini" href="#/noticia/confere-antes-de-compartilhar-guia-whatsapp"><span class="stamp warn">Desconfie</span><p>Print de conversa “provando” uma notícia: print se monta e se recorta fácil.<span class="vm-link">Ler o guia de checagem →</span></p></a>
+            <a class="verdict-mini" href="#/noticia/golpe-do-pix-ataque-hacker-caixa-como-se-proteger"><span class="stamp ok">É verdade</span><p>Banco nunca pede sua senha por link de mensagem. Quem pede é golpe.<span class="vm-link">Ler a matéria do golpe do Pix →</span></p></a>
           </div>
         </div>
       </div>
@@ -712,7 +765,7 @@
               <div class="pitch">
                 <h3 style="margin-bottom:10px">Lojas parceiras</h3>
                 <div class="stores">
-                  <span>Shopee</span><span>Amazon</span><span>TikTok Shop</span><span>Mercado Livre</span><span>Magazine Luiza</span>
+                  <span>Shopee</span><span>TikTok Shop</span>
                 </div>
               </div>
               <p class="a-disc">Links de afiliado: comprando por eles, você não paga nada a mais e ainda ajuda o Aconteceu, Confere? a continuar no ar. Preço e estoque são os da loja no momento do clique e podem mudar.</p>
@@ -1124,12 +1177,12 @@
         </div>
       </div>
       <div class="fineprint">
-        <div class="wrap">© 2026 Aconteceu, Confere? · Conteúdo informativo: em temas de saúde, nada aqui substitui a orientação de um profissional. Alguns links são de afiliado (Shopee, Amazon, TikTok Shop, Mercado Livre e Magazine Luiza).</div>
+        <div class="wrap">© 2026 Aconteceu, Confere? · Conteúdo informativo: em temas de saúde, nada aqui substitui a orientação de um profissional. Responsável pelo site: Zé Carlos. Alguns links são de afiliado (Shopee e TikTok Shop), sempre identificados como publicidade.</div>
       </div>
     </footer>
 
-    <!-- Product pop-up (aparece durante a leitura, no máximo 4 por página) -->
-    <aside class="pop right" id="pop" data-size="1" role="dialog" aria-modal="false" aria-label="Publicidade — achadinho" hidden>
+    <!-- Product pop-up: no máximo 1 por sessão, tamanho fixo pequeno, só depois de um tempo de leitura e nunca nas páginas Sobre, Contato, Privacidade ou Achadinhos -->
+    <aside class="pop right" id="pop" role="dialog" aria-modal="false" aria-label="Publicidade — achadinho" hidden>
       <span class="pop-ad">Publicidade</span>
       <button class="pop-close" id="popClose" type="button" aria-label="Fechar anúncio">✕</button>
       <img id="popImg" alt="" />
@@ -1261,7 +1314,7 @@
                           excerpt:'Um rio que encontra o mar com ondas, uma flor gigante e cerca de 10% das espécies do planeta: bem-vindo à Amazônia.' },
         saude:          { slug:'sono-agua-e-movimento-3-habitos-de-saude', cat:'saude', date:'8 de dezembro de 2026',
                           excerpt:'Nada de fórmula milagrosa: o básico bem feito é o que sustenta a saúde no dia a dia. Veja por onde começar.' },
-        anatomia:       { slug:'anatomia-de-uma-fake-news-como-o-boato-se-espalha', cat:'geral', date:'8 de dezembro de 2026',
+        anatomia:       { slug:'anatomia-de-uma-fake-news-como-o-boato-se-espalha', cat:'blog', date:'8 de dezembro de 2026',
                           excerpt:'Ele começa pequeno, ganha um print, entra nos grupos e em poucas horas “todo mundo já sabe”. Entenda esse caminho.' },
         opiniao:        { slug:'conferir-a-noticia-virou-o-novo-bom-dia-no-grupo-da-familia', cat:'blog', date:'8 de dezembro de 2026',
                           excerpt:'Antes era corrente de oração; hoje é corrente de boato. Um texto leve sobre o papel de quem confere antes de repassar.' }
@@ -1754,7 +1807,7 @@
       });
       var FAKE_ORDER = ['fake-pix-imposto-nikolas','fake-senado-girao-braga-verbas','fake-vacina-covid','fake-onda-covid','fake-salario-2500','fake-milei-mercosul','fake-programas-sociais','fake-abono-natalino'];
 
-      var ORDER = ['amigo-secreto-whatsapp','lembrancinha-natal','presente-mae-sogra','lula-ministerios-centrao','ajuste-fiscal-promulgado','banco-master-stf','palmeiras-dois-passos','yuri-alberto-corinthians','covid-alerta-vacinacao','golpe-pix-caixa','especial-shopee-tiktok','lula-diplomado','divida-governo','copa-feminina','flamengo-campeao','salario-minimo','inflacao','palmeiras-derbi','dengue-oms','escorpiao-atacama','guia','politica-lei','esporte','amazonia','saude','anatomia'];
+      var ORDER = ['amigo-secreto-whatsapp','lembrancinha-natal','presente-mae-sogra','lula-ministerios-centrao','ajuste-fiscal-promulgado','banco-master-stf','palmeiras-dois-passos','yuri-alberto-corinthians','covid-alerta-vacinacao','golpe-pix-caixa','especial-shopee-tiktok','lula-diplomado','divida-governo','copa-feminina','flamengo-campeao','salario-minimo','inflacao','palmeiras-derbi','dengue-oms','escorpiao-atacama','guia','politica-lei','esporte','amazonia','saude'];
       var SLUG_TO_ID = {};
       Object.keys(ARTICLES).forEach(function(id){ SLUG_TO_ID[ARTICLES[id].slug] = id; });
 
@@ -1811,25 +1864,92 @@
       // Páginas institucionais (necessárias para o leitor e para o Google AdSense)
       var PAGES = {
         sobre: { title:'Sobre o Aconteceu, Confere?', body:
-          '<p>O <strong>Aconteceu, Confere?</strong> é um portal brasileiro de notícias e blog feito para quem recebe informação o dia inteiro no celular — e quer saber o que é verdade antes de compartilhar.</p>' +
-          '<h2>O que a gente publica</h2><p>Notícias de geral, política, esporte, curiosidades e saúde, escritas com nossas palavras a partir de fontes confiáveis, sempre com a data e o link da fonte consultada no fim de cada matéria. Cada notícia tem a sua própria página, para você ler, guardar e compartilhar o link direto dela.</p>' +
-          '<h2>A seção Confere?</h2><p>Além das notícias, mantemos uma seção dedicada a desmentir fake news: veredito claro, explicação simples e um passo a passo para você conferir qualquer mensagem em um minuto.</p>' +
-          '<h2>Publicidade e afiliados</h2><p>O site se mantém com publicidade e links de afiliado (Shopee, Amazon, TikTok Shop, Mercado Livre e Magazine Luiza), sempre identificados como publicidade. Comprando por esses links, você não paga nada a mais.</p>' +
-          '<h2>Correções</h2><p>Errou, a gente corrige. Se você encontrar um erro em alguma matéria, avise pela página de <a href="#/contato">Contato</a> que a correção entra na própria página da notícia.</p>' },
+          '<p>O <strong>Aconteceu, Confere?</strong> é um portal brasileiro de notícias e blog feito para quem recebe informação o dia inteiro no celular — e quer saber o que é verdade antes de compartilhar. Nosso lema é simples: <strong>aconteceu virou notícia</strong>, mas só depois de conferir.</p>' +
+          '<h2>Quem é o responsável pelo site</h2>' +
+          '<p>O responsável editorial e pelo conteúdo do <strong>Aconteceu, Confere?</strong> é <strong>Zé Carlos</strong>. É ele quem decide as pautas, confere as fontes, aprova cada matéria antes da publicação e responde pelas correções. Para falar com o responsável, use a página de <a href="#/contato">Contato</a> ou o e-mail <a href="mailto:brilhamerece@gmail.com">brilhamerece@gmail.com</a>.</p>' +
+          '<h2>Nossa equipe de repórteres virtuais</h2>' +
+          '<p>Para apresentar as checagens de um jeito leve e fácil de reconhecer, criamos uma equipe de <strong>repórteres virtuais</strong> — personagens gerados por computador, identificados como virtuais em todas as matérias em que aparecem. Eles <strong>não são jornalistas reais</strong> e não assinam as notícias: quem escreve, confere e responde pelo conteúdo é a redação, sob responsabilidade de Zé Carlos.</p>' +
+          '<ul>' +
+          '<li><strong>Lívia</strong> (repórter virtual) — morena, de blazer vermelho, com o microfone Conferido. Apresenta checagens de bolso e golpes, como a do imposto no Pix.</li>' +
+          '<li><strong>Clara</strong> (repórter virtual) — a repórter de azul da equipe, nas matérias de geral e curiosidades.</li>' +
+          '<li><strong>Ricardo</strong> (repórter virtual) — o repórter de barba da equipe, nas matérias de esporte e política.</li>' +
+          '<li><strong>Valentina</strong> (repórter virtual) — de blusa estampada azul e branca, com o microfone Conferido. Apresenta checagens de política, como a do Senado.</li>' +
+          '</ul>' +
+          '<h2>O que a gente publica</h2><p>Notícias de geral, política, esporte, curiosidades e saúde, escritas com nossas palavras a partir de fontes confiáveis, sempre com a data e o link da fonte consultada no fim de cada matéria. Cada notícia tem a sua própria página, para você ler, guardar e compartilhar o link direto dela. Em temas de saúde, o conteúdo é informativo e não substitui a orientação de um profissional.</p>' +
+          '<h2>Como a gente confere (a seção Confere? e É Fake?)</h2><p>Além das notícias, mantemos uma seção dedicada a desmentir fake news: veredito claro, explicação simples e a fonte para você conferir também. O carimbo vermelho <strong>É FAKE</strong> marca boato falso; o verde <strong>É VERDADE</strong> marca o que dizem ser mentira, mas conferimos e é verdade; e quando não há prova pública, dizemos <strong>sem prova até agora</strong> e mostramos os dois lados, sem carimbar. Vídeo de emissora ou de rede social entra incorporado, com crédito, sem baixar nem republicar o arquivo.</p>' +
+          '<h2>Fotos e imagens</h2><p>Cada notícia tem a sua própria imagem de capa, com legenda e crédito na página da matéria. São fotos ilustrativas de bancos de imagens livres de direitos ou ilustrações criadas para o site — quando for esse o caso, a legenda avisa que não é foto do fato noticiado. As imagens dos repórteres virtuais e os carimbos É FAKE e É VERDADE são criações próprias do Aconteceu, Confere?.</p>' +
+          '<h2>Política de correções</h2>' +
+          '<p>Errou, a gente corrige — na mesma página da notícia, sem esconder. Funciona assim:</p>' +
+          '<ul>' +
+          '<li>Encontrou um erro de fato, nome, número, data ou fonte? Avise pela página de <a href="#/contato">Contato</a> ou pelo e-mail <a href="mailto:brilhamerece@gmail.com">brilhamerece@gmail.com</a>, com o link da matéria.</li>' +
+          '<li>Confirmado o erro, corrigimos o texto na própria página e acrescentamos uma <strong>nota de correção</strong> dizendo o que mudou e em que data.</li>' +
+          '<li>Se a correção mudar o veredito de uma checagem, o carimbo e a explicação são atualizados junto, com a nota de correção visível.</li>' +
+          '<li>Erro de digitação que não muda o sentido pode ser corrigido sem nota. Erro relevante nunca é apagado em silêncio.</li>' +
+          '</ul>' +
+          '<h2>Publicidade e afiliados</h2><p>O site se mantém com publicidade e links de afiliado da <strong>Shopee</strong> e do <strong>TikTok Shop</strong> (loja Achadinhos Akasa e sua), sempre identificados como publicidade. Comprando por esses links, você não paga nada a mais. Anúncio nunca decide pauta nem veredito de checagem. Veja também a nossa <a href="#/privacidade">Política de Privacidade</a>.</p>' },
         contato: { title:'Contato', body:
-          '<p>Quer mandar uma sugestão de pauta, pedir uma correção, denunciar uma fake news que está circulando ou falar sobre publicidade? Fala com a gente:</p>' +
+          '<p>Quer mandar uma sugestão de pauta, pedir uma correção, denunciar uma fake news que está circulando ou falar sobre publicidade e privacidade? Fala com a gente — quem responde é o responsável pelo site, <strong>Zé Carlos</strong>.</p>' +
+          '<h2>Responsável pelo site</h2><p><strong>Zé Carlos</strong>, responsável editorial pelo Aconteceu, Confere?.</p>' +
           '<h2>E-mail</h2><p><a href="mailto:brilhamerece@gmail.com">brilhamerece@gmail.com</a></p>' +
+          '<p>Para correção, mande o link da matéria e o que está errado (veja a nossa política de correções na página <a href="#/sobre">Sobre</a>). Para pedir a checagem de uma mensagem suspeita, mande o texto ou o link aqui — sem encaminhar o boato para outras pessoas. Para assuntos de privacidade e dos seus dados (LGPD), use o mesmo e-mail, com o assunto “Privacidade”.</p>' +
+          '<p><strong>Aviso de segurança:</strong> a gente nunca pede senha, código de verificação, dados de cartão ou pagamento por e-mail ou mensagem. Recebeu algo assim em nosso nome? É golpe — não clique e avise a gente.</p>' +
           '<h2>Redes sociais</h2><ul>' +
+          '<li>YouTube: <a href="https://www.youtube.com/@AconteceuConfere" target="_blank" rel="noopener">@AconteceuConfere</a></li>' +
           '<li>Facebook: <a href="https://www.facebook.com/profile.php?id=61597533023204" target="_blank" rel="noopener">Achadinhos Akasa e sua</a></li>' +
           '<li>Instagram: <a href="https://www.instagram.com/brilhar.e.merecer/" target="_blank" rel="noopener">@brilhar.e.merecer</a></li>' +
-          '<li>TikTok: <a href="https://www.tiktok.com/@akasaesua8" target="_blank" rel="noopener">@akasaesua8</a></li></ul>' +
-          '<p>Recebeu uma mensagem suspeita e quer que a gente confira? Manda o texto ou o link para o e-mail acima, sem encaminhar o boato para outras pessoas.</p>' },
+          '<li>TikTok: <a href="https://www.tiktok.com/@akasaesua8" target="_blank" rel="noopener">@akasaesua8</a></li></ul>' },
         privacidade: { title:'Política de Privacidade', body:
-          '<p>Última atualização: 11 de dezembro de 2026. Esta política explica, em linguagem simples, quais dados o <strong>Aconteceu, Confere?</strong> coleta e para quê, conforme a Lei Geral de Proteção de Dados (LGPD).</p>' +
-          '<h2>Dados que coletamos</h2><p>Não pedimos cadastro para ler as notícias. Coletamos apenas dados técnicos de navegação (como páginas visitadas e tipo de aparelho), de forma agregada, para entender o que os leitores mais leem e melhorar o site. Se você nos escrever por e-mail, usamos seu endereço só para responder.</p>' +
-          '<h2>Cookies e publicidade</h2><p>Este site pode exibir anúncios de parceiros, incluindo o Google AdSense. Esses parceiros podem usar cookies para mostrar anúncios mais relevantes e medir resultados. Você pode desativar cookies personalizados nas configurações do seu navegador e nas <a href="https://adssettings.google.com" target="_blank" rel="noopener">configurações de anúncios do Google</a>.</p>' +
-          '<h2>Links de afiliado</h2><p>Alguns links são de afiliado (Shopee, Amazon, TikTok Shop, Mercado Livre e Magazine Luiza), sempre identificados como publicidade. Ao clicar, você vai para o site da loja, que tem a própria política de privacidade.</p>' +
-          '<h2>Seus direitos</h2><p>Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento pelo e-mail <a href="mailto:brilhamerece@gmail.com">brilhamerece@gmail.com</a>. Não vendemos dados pessoais de leitores.</p>' }
+          '<p>Última atualização: 12 de dezembro de 2026. Esta política explica, em linguagem simples, quais dados o <strong>Aconteceu, Confere?</strong> (aconteceuconfere.com.br) trata, para quê e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018).</p>' +
+          '<h2>Quem é o controlador dos dados</h2>' +
+          '<p>O controlador — quem decide sobre o tratamento de dados neste site — é <strong>Zé Carlos</strong>, responsável pelo Aconteceu, Confere?. Para qualquer assunto de privacidade, inclusive exercer os direitos listados abaixo, escreva para <a href="mailto:brilhamerece@gmail.com">brilhamerece@gmail.com</a> com o assunto “Privacidade”.</p>' +
+          '<h2>Dados que tratamos</h2>' +
+          '<ul>' +
+          '<li><strong>Leitura das notícias:</strong> não pedimos cadastro, nome nem documento para ler. Não coletamos dados sensíveis.</li>' +
+          '<li><strong>E-mail que você envia:</strong> se você nos escrever, tratamos seu endereço e o conteúdo da mensagem só para responder, corrigir uma matéria ou atender ao seu pedido.</li>' +
+          '<li><strong>Dados técnicos de navegação:</strong> o serviço de hospedagem e segurança do site pode registrar dados técnicos (endereço IP, tipo de aparelho e navegador, páginas acessadas e horários) para manter o site no ar, prevenir ataques e gerar estatísticas agregadas de audiência. Usamos essas estatísticas de forma agregada, para entender o que os leitores mais leem e melhorar o site — não para identificar você.</li>' +
+          '<li><strong>Busca e leitura em voz alta:</strong> a busca de notícias e o botão “Ouvir a notícia” funcionam no seu próprio aparelho; o que você digita ou ouve não é enviado para nós.</li>' +
+          '</ul>' +
+          '<h2>Cookies e tecnologias parecidas</h2>' +
+          '<p>Cookie é um arquivinho que o navegador guarda para lembrar preferências e medir audiência e publicidade. Neste site:</p>' +
+          '<ul>' +
+          '<li><strong>Registro da sessão:</strong> guardamos no seu navegador, só durante a visita, um marcador para não repetir o aviso de produto mais de uma vez por sessão. Ele é apagado ao fechar a aba e não identifica você.</li>' +
+          '<li><strong>Cookies de terceiros de publicidade:</strong> quando os anúncios do <strong>Google AdSense</strong> estiverem ativos, o Google e seus parceiros poderão usar cookies (incluindo o cookie de publicidade) para exibir anúncios com base nas suas visitas a este e a outros sites, medir resultados e evitar fraude. Você pode desativar a publicidade personalizada nas <a href="https://adssettings.google.com" target="_blank" rel="noopener">configurações de anúncios do Google</a> e saber mais em <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">como o Google usa cookies em publicidade</a>.</li>' +
+          '<li><strong>Vídeos incorporados:</strong> matérias com vídeo do YouTube usam o player incorporado do YouTube (Google), que pode guardar cookies no seu navegador ao carregar ou reproduzir o vídeo, conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidade do Google</a>.</li>' +
+          '<li><strong>Fontes e hospedagem:</strong> usamos fontes do Google Fonts e hospedagem com proteção de segurança, que podem registrar dados técnicos de acesso para entregar a página.</li>' +
+          '</ul>' +
+          '<p>Você pode bloquear ou apagar cookies nas configurações do seu navegador. Bloquear cookies não impede a leitura das notícias; alguns anúncios e vídeos podem funcionar de forma limitada.</p>' +
+          '<h2>Links de afiliado e sites de terceiros</h2>' +
+          '<p>Alguns links são de afiliado da <strong>Shopee</strong> e do <strong>TikTok Shop</strong> (loja Achadinhos Akasa e sua), sempre identificados como publicidade, e outros levam às fontes citadas e às nossas redes sociais (Facebook, Instagram, TikTok e YouTube). Ao clicar, você sai do nosso site: a loja, a fonte ou a rede social passa a tratar os seus dados conforme a política de privacidade dela, incluindo cookies próprios para registrar a venda de afiliado. Não temos acesso aos seus dados de compra, pagamento ou senha nessas lojas.</p>' +
+          '<h2>Para que usamos e com que base legal</h2>' +
+          '<ul>' +
+          '<li>Manter o site funcionando e seguro e medir audiência de forma agregada — legítimo interesse (art. 7º, IX, da LGPD).</li>' +
+          '<li>Responder e-mails, correções e pedidos seus — execução de procedimentos a seu pedido e legítimo interesse.</li>' +
+          '<li>Publicidade personalizada de terceiros, quando ativa — consentimento e as regras do parceiro de anúncios, com a opção de desativar nas configurações do Google e do navegador.</li>' +
+          '<li>Cumprir obrigação legal ou ordem de autoridade, quando houver.</li>' +
+          '</ul>' +
+          '<p>Não vendemos dados pessoais de leitores e não usamos seus dados para outra finalidade sem avisar.</p>' +
+          '<h2>Por quanto tempo guardamos (retenção)</h2>' +
+          '<ul>' +
+          '<li>E-mails e pedidos: enquanto forem necessários para responder e resolver o assunto; depois, são apagados ou arquivados de forma restrita quando houver motivo legal.</li>' +
+          '<li>Registros técnicos de acesso: pelo prazo do provedor de hospedagem/segurança e da legislação aplicável (como o Marco Civil da Internet), e depois eliminados.</li>' +
+          '<li>Marcador da sessão no navegador: apagado ao fechar a aba. Cookies de terceiros: pelo prazo definido por cada parceiro, e você pode apagá-los no navegador a qualquer momento.</li>' +
+          '</ul>' +
+          '<h2>Seus direitos (LGPD)</h2>' +
+          '<p>Você pode pedir, a qualquer momento e de graça, pelo e-mail <a href="mailto:brilhamerece@gmail.com">brilhamerece@gmail.com</a>:</p>' +
+          '<ul>' +
+          '<li>confirmação de que tratamos dados seus e acesso a esses dados;</li>' +
+          '<li>correção de dados incompletos, inexatos ou desatualizados;</li>' +
+          '<li>anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados fora da lei;</li>' +
+          '<li>portabilidade dos dados, quando aplicável;</li>' +
+          '<li>eliminação dos dados tratados com o seu consentimento e revogação desse consentimento;</li>' +
+          '<li>informação sobre com quais terceiros compartilhamos dados (os parceiros citados nesta política) e sobre a possibilidade de não consentir;</li>' +
+          '<li>revisão de decisões tomadas só por tratamento automatizado, se houver.</li>' +
+          '</ul>' +
+          '<p>Se entender que seus direitos não foram atendidos, você também pode peticionar à Autoridade Nacional de Proteção de Dados (ANPD).</p>' +
+          '<h2>Segurança e crianças</h2>' +
+          '<p>Adotamos medidas razoáveis para proteger os poucos dados que tratamos (acesso restrito ao e-mail do site e conexão segura HTTPS). O site é de notícias gerais e não é dirigido a crianças; não coletamos dados de crianças de forma consciente.</p>' +
+          '<h2>Mudanças nesta política</h2>' +
+          '<p>Se esta política mudar — por exemplo, quando os anúncios do Google AdSense forem ativados — atualizamos esta página e a data no topo. Vale sempre a versão publicada aqui. Veja também as páginas <a href="#/sobre">Sobre</a> e <a href="#/contato">Contato</a>.</p>' }
       };
 
       // Roteador: página inicial, página de cada notícia e páginas institucionais
@@ -1841,6 +1961,20 @@
       var DEFAULT_TITLE = document.title;
       var metaDesc = document.querySelector('meta[name="description"]');
       var DEFAULT_DESC = metaDesc.getAttribute('content');
+      var canonicalLink = document.querySelector('link[rel="canonical"]');
+      var ogTitle = document.querySelector('meta[property="og:title"]');
+      var ogDesc = document.querySelector('meta[property="og:description"]');
+      var ogUrl = document.querySelector('meta[property="og:url"]');
+      var SITE_URL = 'https://aconteceuconfere.com.br/';
+      function setPageMeta(title, desc, path){
+        document.title = title;
+        metaDesc.setAttribute('content', desc);
+        var url = SITE_URL + (path || '');
+        if(canonicalLink) canonicalLink.setAttribute('href', url);
+        if(ogTitle) ogTitle.setAttribute('content', title);
+        if(ogDesc) ogDesc.setAttribute('content', desc);
+        if(ogUrl) ogUrl.setAttribute('content', url);
+      }
 
       function showOnly(view){
         homeMain.hidden = view !== 'home';
@@ -2071,17 +2205,28 @@
       }
 
       function renderShop(){
-        document.title = 'Achadinhos — Talvez você se interesse — Aconteceu, Confere?';
-        metaDesc.setAttribute('content', 'Achadinhos Akasa e sua na Shopee: cozinha, cama, mesa e banho, casa e construção e saúde. Publicidade com link de afiliado, preços conferidos em 12/12/2026.');
+        setPageMeta('Achadinhos — Talvez você se interesse — Aconteceu, Confere?',
+          'Achadinhos Akasa e sua na Shopee: cozinha, cama, mesa e banho, casa e construção e saúde. Publicidade com link de afiliado, preços conferidos em 12/12/2026.',
+          '#/achadinhos');
         showOnly('shop');
         scrollToContent(shopView);
+      }
+      // Crédito da imagem de capa: ilustração criada para o site ou foto
+      // ilustrativa de banco livre de direitos — nunca foto do fato, salvo
+      // quando a própria matéria creditar a fonte na legenda.
+      function photoCaption(a){
+        if(a.imgCredit) return a.alt + '. ' + a.imgCredit;
+        var created = /^(assets\/(boato|fake-pix-imposto-nikolas|fake-senado-girao-braga|natal-compras-celular))/.test(a.img)
+          || /^Ilustra/.test(a.alt);
+        return a.alt + '. ' + (created
+          ? 'Imagem ilustrativa criada para o Aconteceu, Confere? — não é foto do fato noticiado.'
+          : 'Foto ilustrativa de banco de imagens livre de direitos, escolhida pela redação — não é foto do fato noticiado.');
       }
       function renderArticle(id){
         var a = ARTICLES[id];
         stopReading();
         currentArticleData = a;
-        document.title = a.title + ' — Aconteceu, Confere?';
-        metaDesc.setAttribute('content', a.excerpt);
+        setPageMeta(a.title + ' — Aconteceu, Confere?', a.excerpt, '#/noticia/' + a.slug);
         var crumbCat = document.getElementById('artCrumbCat');
         crumbCat.textContent = CAT_LABEL[a.cat];
         crumbCat.href = '#/editoria/' + a.cat;
@@ -2110,7 +2255,7 @@
           document.getElementById('artPresenterText').textContent = '“' + a.presenter + '”';
         } else { presenterBox.hidden = true; }
         var img = document.getElementById('artImg'); img.src = a.img; img.alt = a.alt;
-        document.getElementById('artCaption').textContent = a.alt + '.';
+        document.getElementById('artCaption').textContent = photoCaption(a);
         var body = document.getElementById('artBody'); body.innerHTML = '';
         a.body.forEach(function(par){ var el = document.createElement('p'); el.textContent = par; body.appendChild(el); });
         renderVideo(a);
@@ -2142,7 +2287,7 @@
             'Publicada em ' + a.date + '. Achou algum erro? <a href="#/contato">Avise a gente</a> que a gente corrige.';
         } else { src.hidden = true; }
         // Talvez você se interesse: primeiro da mesma editoria, depois as mais novas
-        var related = ORDER.concat(FAKE_ORDER, ['opiniao']).filter(function(x){ return x !== id; })
+        var related = ORDER.concat(FAKE_ORDER, ['opiniao','anatomia']).filter(function(x){ return x !== id; })
           .sort(function(x, y){ return (ARTICLES[y].cat === a.cat) - (ARTICLES[x].cat === a.cat); })
           .slice(0, 3);
         document.getElementById('relatedGrid').innerHTML = related.map(cardHTML).join('');
@@ -2151,8 +2296,7 @@
       }
       function renderPage(key){
         var pg = PAGES[key];
-        document.title = pg.title + ' — Aconteceu, Confere?';
-        metaDesc.setAttribute('content', pg.title + ' — Aconteceu, Confere?');
+        setPageMeta(pg.title + ' — Aconteceu, Confere?', pg.title + ' — Aconteceu, Confere?', '#/' + key);
         document.getElementById('pageCrumb').textContent = pg.title;
         document.getElementById('pageTitle').textContent = pg.title;
         document.getElementById('pageBody').innerHTML = pg.body;
@@ -2166,12 +2310,11 @@
         if(m && SLUG_TO_ID[m[1]]){ renderArticle(SLUG_TO_ID[m[1]]); return; }
         if(h === '#/achadinhos'){ renderShop(); return; }
         var e = h.match(/^#\/editoria\/([a-z]+)$/);
-        if(e && CAT_LABEL[e[1]]){ showOnly('home'); document.title = DEFAULT_TITLE; metaDesc.setAttribute('content', DEFAULT_DESC); setFilter(e[1], true); return; }
+        if(e && CAT_LABEL[e[1]]){ showOnly('home'); setPageMeta(DEFAULT_TITLE, DEFAULT_DESC, '#/editoria/' + e[1]); setFilter(e[1], true); return; }
         var pg = h.replace('#/', '');
         if(PAGES[pg]){ renderPage(pg); return; }
         showOnly('home');
-        document.title = DEFAULT_TITLE;
-        metaDesc.setAttribute('content', DEFAULT_DESC);
+        setPageMeta(DEFAULT_TITLE, DEFAULT_DESC, '');
       }
       window.addEventListener('hashchange', route);
 
@@ -2215,12 +2358,36 @@
           target.scrollIntoView({ behavior:'smooth', block:'start' });
         }
       }
+      // Editorias (menu e rodapé): navega de verdade pela rota da editoria,
+      // para funcionar também a partir de notícia, Sobre/Contato/Privacidade
+      // e Achadinhos — antes, do rodapé, só rolava a página inicial escondida.
       document.querySelectorAll('[data-filter]').forEach(function(b){
-        b.addEventListener('click', function(){ setFilter(b.getAttribute('data-filter'), true); });
+        b.addEventListener('click', function(){
+          var f = b.getAttribute('data-filter');
+          var target = (f === 'tudo') ? '#/' : '#/editoria/' + f;
+          if(location.hash === target){
+            if(f === 'tudo'){ showOnly('home'); setFilter('tudo', false); window.scrollTo({ top:0, behavior:'smooth' }); }
+            else setFilter(f, true);
+          } else {
+            location.hash = target;
+            if(f === 'tudo'){ showOnly('home'); setPageMeta(DEFAULT_TITLE, DEFAULT_DESC, ''); setFilter('tudo', false); window.scrollTo({ top:0, behavior:'smooth' }); }
+          }
+        });
       });
       document.querySelectorAll('[data-goto]').forEach(function(b){
         b.addEventListener('click', function(){
-          document.getElementById(b.getAttribute('data-goto')).scrollIntoView({ behavior:'smooth', block:'start' });
+          var id = b.getAttribute('data-goto');
+          var go = function(){
+            var el = document.getElementById(id);
+            if(el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+          };
+          if(homeMain.hidden){
+            showOnly('home');
+            setPageMeta(DEFAULT_TITLE, DEFAULT_DESC, '');
+            setFilter('tudo', false);
+            if(location.hash !== '#/') location.hash = '#/';
+            setTimeout(go, 60);
+          } else go();
         });
       });
       searchInput.addEventListener('input', function(){
@@ -2302,7 +2469,17 @@
           note:'Você vai ser direcionado para o TikTok',
           pitches:{ saude:'Casa limpa, sem esforço', curiosidades:'O aparelhinho que esfrega por você', presente:'Escolha seu presente', 'default':'Achadinho pra deixar a casa brilhando' } }
       ];
-      var MAX_POP_PER_PAGE = 4;
+      // Regra do pop-up de produto (revisão pré-AdSense): no máximo 1 por
+      // sessão, tamanho fixo pequeno, só depois de um bom tempo de leitura,
+      // nunca em Sobre/Contato/Privacidade/Achadinhos e, depois de fechar ou
+      // clicar, não volta nesta sessão.
+      var POP_DELAY_MS = 45000;
+      var popDone = false;
+      try{ popDone = window.sessionStorage.getItem('ac-pop-mostrado') === '1'; }catch(e){}
+      function markPopDone(){
+        popDone = true;
+        try{ window.sessionStorage.setItem('ac-pop-mostrado', '1'); }catch(e){}
+      }
       var seenInCycle = {}, shownSeq = {}, seqCounter = 0;
       var lastProductId = null, bannerProductId = null;
       var popEl = document.getElementById('pop');
@@ -2314,7 +2491,7 @@
       var popPrice = document.getElementById('popPrice');
       var popCta = document.getElementById('popCta');
       var popNote = document.getElementById('popNote');
-      var popShownOnPage = 0, totalPopsShown = 0, popOpen = false, popTimer = null, userMoved = false;
+      var popOpen = false, popTimer = null, userMoved = false;
       var currentPageKey = null;
       ['scroll','touchmove','wheel'].forEach(function(ev){
         window.addEventListener(ev, function(){ userMoved = true; }, { passive:true });
@@ -2391,11 +2568,7 @@
       }
 
       function fillPop(p, ctx){
-        var size = popShownOnPage + 1;
-        popEl.setAttribute('data-size', size);
         popEl.setAttribute('data-channel', p.channel);
-        popEl.classList.toggle('left', size % 2 === 0);
-        popEl.classList.toggle('right', size % 2 !== 0);
         popImg.src = p.img; popImg.alt = p.alt;
         popPitch.textContent = pitchFor(p, ctx);
         popStore.textContent = p.store; popStore.className = 'pop-store ' + p.channel;
@@ -2407,66 +2580,70 @@
         popCta.setAttribute('target','_blank'); popCta.setAttribute('rel','noopener sponsored');
         popNote.textContent = p.note;
       }
-      // Pop-ups: 1º após ~10s de leitura em cada página (com movimento na página),
-      // os próximos a cada ~1 min depois de fechar. Máximo de 4 por página, sempre
-      // um produto diferente do anterior e, quando dá, do assunto da página.
-      function showPop(){
-        if(popOpen || popShownOnPage >= MAX_POP_PER_PAGE) return;
+      // Páginas onde o pop-up nunca aparece: institucionais e Achadinhos
+      // (que já é só produto). Notícia que já mostra os produtos, idem.
+      function popForbidden(){
+        if(popDone) return true;
+        if(!pageView.hidden || !shopView.hidden) return true;
+        var h = location.hash || '';
+        if(h === '#/sobre' || h === '#/contato' || h === '#/privacidade' || h === '#/achadinhos') return true;
         var a = currentArticle();
-        if(a && a.products) return; // a página já mostra os produtos: não repetir no pop-up
-        if(!shopView.hidden) return; // página Achadinhos já é só produto: sem pop-up
-        if(document.hidden){
-          popTimer = setTimeout(showPop, 4000); return;
-        }
-        if(totalPopsShown === 0 && !userMoved){
-          popTimer = setTimeout(showPop, 2000); return;
+        if(a && a.products) return true;
+        return false;
+      }
+      function showPop(){
+        if(popOpen || popForbidden()) return;
+        if(document.hidden || !userMoved){
+          // Ainda não é hora (aba escondida ou ninguém rolou a página):
+          // confere de novo daqui a pouco, sem mostrar nada por enquanto.
+          popTimer = setTimeout(showPop, 5000); return;
         }
         var ctx = pageContext();
         var p = pickProduct(ctx, homeMain.hidden ? null : bannerProductId);
         fillPop(p, ctx);
         popEl.hidden = false;
         requestAnimationFrame(function(){ requestAnimationFrame(function(){ popEl.classList.add('show'); }); });
-        popOpen = true; popShownOnPage++; totalPopsShown++;
+        popOpen = true;
+        markPopDone(); // o único da sessão: fechar ou clicar não reagenda
         markShown(p);
       }
       function hidePop(){
         popEl.classList.remove('show'); popOpen = false; popEl.hidden = true;
       }
-      function closePop(scheduleNext){
+      function closePop(){
+        clearTimeout(popTimer);
+        markPopDone();
         if(!popOpen) return;
         popEl.classList.remove('show'); popOpen = false;
         setTimeout(function(){ popEl.hidden = true; }, 280);
-        clearTimeout(popTimer);
-        if(scheduleNext && popShownOnPage < MAX_POP_PER_PAGE){
-          popTimer = setTimeout(showPop, 60000);
-        }
       }
-      function scheduleFirstPop(){
+      function schedulePop(){
         clearTimeout(popTimer);
-        popTimer = setTimeout(showPop, 10000);
+        if(popForbidden()) return;
+        popTimer = setTimeout(showPop, POP_DELAY_MS);
       }
-      // Mudou de página (notícia, editoria ou volta pra inicial): fecha o pop-up da
-      // página anterior, gira o banner e agenda um produto diferente pra esta página.
+      // Mudou de página (notícia, editoria ou volta pra inicial): fecha o
+      // pop-up anterior, gira o banner e, se ainda não apareceu nesta sessão
+      // e a página permite, agenda o único pop-up com o atraso inteiro.
       function onPageChange(){
         var key = pageKey();
         if(key === currentPageKey) return;
         currentPageKey = key;
-        popShownOnPage = 0;
         clearTimeout(popTimer);
         hidePop();
         if(!homeMain.hidden) updateBanner(true);
-        scheduleFirstPop();
+        schedulePop();
       }
-      document.getElementById('popClose').addEventListener('click', function(){ closePop(true); });
-      popCta.addEventListener('click', function(){ closePop(true); });
-      document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closePop(true); });
+      document.getElementById('popClose').addEventListener('click', closePop);
+      popEl.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closePop); });
+      document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && popOpen) closePop(); });
       window.addEventListener('hashchange', onPageChange);
       document.querySelectorAll('[data-filter]').forEach(function(b){
         b.addEventListener('click', onPageChange);
       });
       currentPageKey = pageKey();
       if(!homeMain.hidden) updateBanner(false);
-      scheduleFirstPop();
+      schedulePop();
     </script>
   </body>
 </html>
