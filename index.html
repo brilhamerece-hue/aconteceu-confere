@@ -110,16 +110,24 @@
           letter-spacing:-.02em; min-height:40px; }
       }
 
-      /* ---------- Ticker ---------- */
+      /* ---------- Ticker: nome fixo em cima, letreiro correndo embaixo ---------- */
       .ticker{ background:var(--red); color:#fff; overflow:hidden; }
-      .ticker .wrap{ display:flex; align-items:stretch; gap:0; padding-top:0; padding-bottom:0; }
-      .ticker .label{ flex:0 0 auto; display:flex; align-items:center; font-weight:900; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase;
-        background:var(--red); padding:9px 12px 9px 0; position:relative; z-index:2; }
-      .ticker-view{ flex:1; overflow:hidden; display:flex; align-items:center; }
-      .ticker-track{ display:flex; gap:48px; white-space:nowrap; font-size:.88rem; font-weight:600; padding:9px 0;
-        animation:tick 30s linear infinite; }
+      .ticker .wrap{ display:flex; justify-content:center; padding-top:12px; padding-bottom:10px; }
+      .ticker .label{ font-weight:900; font-size:clamp(1rem, 4.6vw, 1.25rem); letter-spacing:.05em;
+        text-transform:uppercase; text-align:center; line-height:1.15; white-space:nowrap; }
+      .ticker-view{ overflow:hidden; border-top:1px solid rgba(255,255,255,.3); background:rgba(0,0,0,.10);
+        -webkit-mask-image:linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+        mask-image:linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+      .ticker-track{ display:flex; width:max-content; white-space:nowrap; font-size:1.02rem; font-weight:600;
+        line-height:1.35; padding:12px 0; animation:tick 42s linear infinite; will-change:transform; }
+      .ticker-track span{ flex:0 0 auto; padding-right:30px; }
+      .ticker-track span::after{ content:"•"; color:var(--yellow); font-weight:900; margin-left:30px; }
+      .ticker:hover .ticker-track{ animation-play-state:paused; }
       @keyframes tick{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
-      @media (prefers-reduced-motion: reduce){ .ticker-track{ animation:none; } html{ scroll-behavior:auto; } }
+      @media (prefers-reduced-motion: reduce){
+        .ticker-track{ animation:none; width:auto; flex-wrap:wrap; white-space:normal; padding:12px 16px; }
+        html{ scroll-behavior:auto; }
+      }
 
       /* ---------- Sections ---------- */
       section{ padding:34px 0 6px; }
@@ -468,10 +476,10 @@
     <div class="ticker" aria-hidden="true">
       <div class="wrap">
         <span class="label">Confere antes de compartilhar</span>
-        <div class="ticker-view">
-          <div class="ticker-track" id="tickerTrack">
-            <span>Print não é prova</span><span>Link estranho? Não clica</span><span>Promoção boa demais geralmente é golpe</span><span>Veja a data da notícia</span><span>Procure a mesma história em outro site</span><span>Título em caixa alta e cheio de “!!!” é sinal de alerta</span>
-          </div>
+      </div>
+      <div class="ticker-view">
+        <div class="ticker-track" id="tickerTrack">
+          <span>Print não é prova</span><span>Link estranho? Não clica</span><span>Promoção boa demais geralmente é golpe</span><span>Veja a data da notícia</span><span>Procure a mesma história em outro site</span><span>Título em caixa alta e cheio de “!!!” é sinal de alerta</span>
         </div>
       </div>
     </div>
