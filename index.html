@@ -138,10 +138,16 @@
         background:linear-gradient(135deg,#ff7a1a,#ee4d2d); }
       .navlinks a.ach-btn:hover{ background:#d63f21; }
       .navlinks a.ach-btn.active{ box-shadow:inset 0 0 0 2px var(--ink); }
-      .searchbox{ margin-left:auto; display:flex; align-items:center; gap:6px; background:var(--chip);
-        border-radius:999px; padding:2px 6px 2px 12px; }
-      .searchbox svg{ width:16px; height:16px; flex:0 0 16px; opacity:.6; }
-      .searchbox input{ border:0; background:transparent; color:var(--ink); font:inherit; font-size:.9rem; width:130px; outline:none; min-height:36px; }
+      .searchbox{ margin-left:auto; display:flex; align-items:center; gap:2px; background:var(--chip);
+        border-radius:999px; padding:2px 4px 2px 14px; }
+      .searchbox input{ border:0; background:transparent; color:var(--ink); font:inherit; font-size:.9rem; width:130px; min-width:0; outline:none; min-height:36px; }
+      /* A lupa é um botão de verdade: clicar nela (ou apertar Enter) busca */
+      .search-btn{ appearance:none; border:0; cursor:pointer; flex:0 0 auto; width:38px; height:38px;
+        border-radius:50%; background:var(--red); color:#fff; display:flex; align-items:center; justify-content:center; }
+      .search-btn:hover{ background:var(--red-dark); }
+      .search-btn:focus-visible{ outline:3px solid var(--yellow); outline-offset:2px; }
+      .search-btn svg{ width:18px; height:18px; }
+      .searchbox:focus-within{ box-shadow:0 0 0 2px var(--ink); }
       /* Celular: busca grande em cima, menu em grade de 4 por linha */
       @media (max-width:700px){
         .masthead .tagline{ display:none; }
@@ -152,9 +158,10 @@
         .slogan .s-badge svg{ width:19px; height:19px; }
         .nav{ position:static; }
         .nav .wrap{ flex-direction:column; align-items:stretch; gap:10px; padding-top:12px; padding-bottom:12px; }
-        .searchbox{ order:-1; margin-left:0; width:100%; gap:10px; padding:4px 10px 4px 16px; }
-        .searchbox svg{ width:20px; height:20px; flex:0 0 20px; }
-        .searchbox input{ width:auto; flex:1; min-width:0; min-height:44px; font-size:1rem; }
+        .searchbox{ order:-1; margin-left:0; width:100%; gap:6px; padding:4px 6px 4px 16px; }
+        .search-btn{ width:46px; height:46px; }
+        .search-btn svg{ width:22px; height:22px; }
+        .searchbox input{ width:auto; flex:1; min-width:0; min-height:46px; font-size:1rem; }
         .navlinks{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; width:100%; }
         .navlinks button, .navlinks a.ach-btn{ width:100%; justify-content:center; text-align:center;
           white-space:nowrap; padding:9px 2px; font-size:clamp(.68rem,3.2vw,.85rem);
@@ -369,6 +376,22 @@
       .stamp-legend p b{ color:var(--ink); }
       .hidden-card{ display:none !important; }
       .noresult{ display:none; background:var(--paper); border:1px dashed var(--line); border-radius:14px; padding:22px; text-align:center; color:var(--muted); }
+      /* Busca ativa: só os resultados ficam na tela (carrossel e seções
+         voltam assim que a busca é limpa ou uma editoria é escolhida) */
+      #homeView.searching .hero-carousel, #homeView.searching .hero-side,
+      #homeView.searching #ultimas, #homeView.searching #efake,
+      #homeView.searching #achadinhos, #homeView.searching .confere-sec,
+      #homeView.searching #blog{ display:none; }
+      #searchResults .sec-head{ flex-wrap:wrap; }
+      #searchTitle{ text-transform:none; overflow-wrap:anywhere; }
+      .search-empty{ background:var(--paper); border:1px dashed var(--line); border-radius:14px;
+        padding:28px 22px; text-align:center; color:var(--muted); }
+      .search-empty p{ margin:0 auto 16px; max-width:520px; line-height:1.55; }
+      .search-empty b{ color:var(--ink); }
+      .search-clear{ appearance:none; border:0; cursor:pointer; font:inherit; font-weight:800;
+        background:var(--ink); color:var(--paper); padding:12px 20px; border-radius:999px; min-height:46px; }
+      .search-clear:hover{ background:var(--red); color:#fff; }
+      .search-clear:focus-visible{ outline:3px solid var(--yellow); outline-offset:2px; }
 
       /* ---------- Achadinhos (publicidade) ---------- */
       .adlabel{ font-size:.68rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); text-align:center; margin-bottom:8px; }
@@ -709,10 +732,12 @@
           <button type="button" data-filter="blog">Blog</button>
           <a class="ach-btn" id="achNavBtn" href="#/achadinhos">Achadinhos</a>
         </div>
-        <label class="searchbox">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="search" type="search" placeholder="Buscar notícia…" aria-label="Buscar notícia" />
-        </label>
+        <form class="searchbox" id="searchForm" role="search">
+          <input id="search" type="search" placeholder="Buscar notícia…" aria-label="Buscar notícia" autocomplete="off" enterkeyhint="search" />
+          <button type="submit" class="search-btn" id="searchBtn" aria-label="Buscar" title="Buscar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </button>
+        </form>
       </div>
     </nav>
 
@@ -785,6 +810,15 @@
       </section>
 
       <main class="wrap">
+        <!-- RESULTADOS DA BUSCA: aparece ao buscar pela lupa ou pelo Enter -->
+        <section id="searchResults" hidden aria-label="Resultados da busca">
+          <div class="sec-head"><h2 id="searchTitle">Resultados da busca</h2><span class="sec-sub" id="searchCount" aria-live="polite"></span></div>
+          <div class="grid" id="searchGrid"></div>
+          <div class="search-empty" id="searchEmpty" hidden>
+            <p id="searchEmptyText"></p>
+            <button type="button" class="search-clear" id="searchClear">Limpar a busca e ver todas as notícias</button>
+          </div>
+        </section>
         <div class="hero-side">
           <div class="side-box">
             <h3>Destaques do dia</h3>
@@ -2413,18 +2447,13 @@
       }
       window.addEventListener('hashchange', route);
 
-      // Category filter + search
+      // Filtro por editoria (menu) — a busca tem seção própria, logo abaixo
       var currentFilter = 'tudo';
       var searchInput = document.getElementById('search');
       function applyFilter(){
-        var q = (searchInput.value || '').toLowerCase().trim();
         var visible = 0, visibleNews = 0, visibleFake = 0;
         document.querySelectorAll('#newsGrid .card, #fakeGrid .card, #blogList .bpost').forEach(function(card){
-          var cat = card.getAttribute('data-cat');
-          var title = (card.getAttribute('data-title') || '') + ' ' + card.textContent.toLowerCase();
-          var catOk = (currentFilter === 'tudo' || cat === currentFilter);
-          var qOk = (!q || title.indexOf(q) !== -1);
-          var show = catOk && qOk;
+          var show = (currentFilter === 'tudo' || card.getAttribute('data-cat') === currentFilter);
           card.classList.toggle('hidden-card', !show);
           if(show){
             visible++;
@@ -2432,13 +2461,101 @@
             if(card.closest('#fakeGrid')) visibleFake++;
           }
         });
-        var filtering = (currentFilter !== 'tudo' || q);
+        var filtering = (currentFilter !== 'tudo');
         document.getElementById('noresult').style.display = (visible === 0 && filtering) ? 'block' : 'none';
         document.getElementById('ultimas').style.display = (filtering && visibleNews === 0 && visible > 0) ? 'none' : '';
         document.getElementById('efake').style.display = (filtering && visibleFake === 0) ? 'none' : '';
       }
+      // ===== Busca de notícias (lupa e Enter) =====
+      // Procura em todas as matérias — título, resumo, editoria e texto —
+      // sem se importar com acento nem com maiúscula: "politica", "Política"
+      // e "POLITICA" acham a mesma coisa, e "palmeiras mundial" exige as
+      // duas palavras. Quem tem a palavra no título aparece primeiro.
+      // Clicar num resultado abre a matéria, como em qualquer card do site.
+      function normText(s){
+        return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+      var SEARCH_IDS = ORDER.concat(FAKE_ORDER, ['opiniao', 'anatomia']).filter(function(id, i, arr){
+        return ARTICLES[id] && arr.indexOf(id) === i;
+      });
+      var SEARCH_INDEX = SEARCH_IDS.map(function(id){
+        var a = ARTICLES[id];
+        return { id: id,
+          title: normText(a.title),
+          head: normText(a.title + ' ' + a.excerpt + ' ' + a.kicker + ' ' + (CAT_LABEL[a.cat] || '')),
+          all: normText(a.title + ' ' + a.excerpt + ' ' + a.kicker + ' ' + (CAT_LABEL[a.cat] || '') +
+            ' ' + (a.verdict || '') + ' ' + (a.body || []).join(' ')) };
+      });
+      var searchForm = document.getElementById('searchForm');
+      var searchResults = document.getElementById('searchResults');
+      var searchGrid = document.getElementById('searchGrid');
+      var searchEmpty = document.getElementById('searchEmpty');
+      function clearSearch(){
+        searchInput.value = '';
+        homeMain.classList.remove('searching');
+        searchResults.hidden = true;
+        searchGrid.innerHTML = '';
+        searchEmpty.hidden = true;
+      }
+      function runSearch(scroll){
+        var term = (searchInput.value || '').trim();
+        if(!term){ clearSearch(); applyFilter(); return; }
+        var phrase = normText(term);
+        var words = phrase.split(/\s+/).filter(Boolean);
+        var found = SEARCH_INDEX.map(function(entry, i){
+          var ok = words.every(function(w){ return entry.all.indexOf(w) !== -1; });
+          if(!ok) return null;
+          var score = 0;
+          if(entry.title.indexOf(phrase) !== -1) score += 4;
+          words.forEach(function(w){
+            if(entry.title.indexOf(w) !== -1) score += 2;
+            else if(entry.head.indexOf(w) !== -1) score += 1;
+          });
+          return { id: entry.id, score: score, order: i };
+        }).filter(Boolean).sort(function(x, y){
+          return (y.score - x.score) || (x.order - y.order);
+        });
+        // Busca vale para o site inteiro, não só para a editoria aberta
+        currentFilter = 'tudo';
+        document.querySelectorAll('#navlinks button').forEach(function(b){
+          b.classList.toggle('active', b.getAttribute('data-filter') === 'tudo');
+        });
+        applyFilter();
+        document.getElementById('searchTitle').textContent = 'Resultados para “' + term + '”';
+        document.getElementById('searchCount').textContent = found.length === 0
+          ? 'nenhuma notícia encontrada'
+          : (found.length === 1 ? '1 notícia encontrada — toque para abrir'
+                                 : found.length + ' notícias encontradas — toque para abrir');
+        searchGrid.innerHTML = found.map(function(f){ return cardHTML(f.id); }).join('');
+        if(found.length === 0){
+          document.getElementById('searchEmptyText').innerHTML =
+            '<b>Nenhuma notícia encontrada para “' + term.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '”.</b><br>' +
+            'Confira se a palavra está escrita certinha ou tente outra — por exemplo: Palmeiras, Lula, Pix, saúde, Natal.';
+          searchEmpty.hidden = false;
+        } else {
+          searchEmpty.hidden = true;
+        }
+        homeMain.classList.add('searching');
+        searchResults.hidden = false;
+        if(scroll){
+          searchInput.blur();
+          setTimeout(function(){ scrollToContent(searchResults); }, 60);
+        }
+      }
+      function submitSearch(){
+        var term = (searchInput.value || '').trim();
+        if(!term){ clearSearch(); applyFilter(); searchInput.focus(); return; }
+        stopReading();
+        if(homeMain.hidden){
+          showOnly('home');
+          setPageMeta(DEFAULT_TITLE, DEFAULT_DESC, '');
+          if(location.hash !== '#/') location.hash = '#/';
+        }
+        runSearch(true);
+      }
       function setFilter(f, scroll){
         stopReading();
+        clearSearch();
         currentFilter = f;
         if((articleView && !articleView.hidden) || (pageView && !pageView.hidden) || (shopView && !shopView.hidden)){ showOnly('home'); }
         document.querySelectorAll('#navlinks button').forEach(function(b){
@@ -2482,12 +2599,26 @@
             setFilter('tudo', false);
             if(location.hash !== '#/') location.hash = '#/';
             setTimeout(go, 60);
-          } else go();
+          } else { clearSearch(); applyFilter(); go(); }
         });
       });
+      // Lupa e Enter enviam o formulário: busca e rola até os resultados.
+      // Enquanto digita na página inicial, os resultados já vão aparecendo;
+      // de outra página (matéria, Achadinhos), a busca acontece ao enviar.
+      searchForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        submitSearch();
+      });
       searchInput.addEventListener('input', function(){
-        if(homeMain.hidden && searchInput.value.trim()){ location.hash = '#/'; showOnly('home'); }
+        if(homeMain.hidden) return;
+        if(searchInput.value.trim()) runSearch(false);
+        else { clearSearch(); applyFilter(); }
+      });
+      document.getElementById('searchClear').addEventListener('click', function(){
+        clearSearch();
         applyFilter();
+        scrollToContent(document.getElementById('ultimas'));
+        searchInput.focus();
       });
       // Carrosséis da página Achadinhos: setas andam um card por vez
       document.querySelectorAll('[data-car]').forEach(function(b){
