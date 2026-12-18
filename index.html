@@ -769,11 +769,23 @@
 
     <div class="topstrip">
       <div class="wrap">
-        <span><strong>Domingo, 13 de dezembro de 2026</strong> · São Paulo, Brasil</span>
+        <span><strong id="dataHoje">Sexta-feira, 18 de dezembro de 2026</strong> · São Paulo, Brasil</span>
         <span class="top-links" aria-label="Páginas do site"><a href="#/sobre">Sobre</a><a href="#/contato">Contato</a><a href="#/privacidade">Privacidade</a></span>
       </div>
     </div>
 
+    <script>
+      (function(){
+        var el=document.getElementById('dataHoje');
+        if(!el) return;
+        function atualizarData(){
+          var texto=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+          el.textContent=texto.charAt(0).toUpperCase()+texto.slice(1);
+        }
+        atualizarData();
+        setInterval(atualizarData,60000);
+      })();
+    </script>
     <header class="masthead">
       <div class="wrap">
         <a class="logo" href="#/" aria-label="Aconteceu, Confere? — página inicial">
