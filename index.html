@@ -945,7 +945,7 @@
 
       <!-- ÚLTIMAS -->
       <section id="ultimas">
-        <div class="sec-head"><h2 id="ultimasTitle">Principais do dia</h2><span class="sec-sub" id="ultimasSub">só 10 aqui — o resto nos carrosséis por categoria, sem repetir os destaques do topo</span></div>
+        <div class="sec-head"><h2 id="ultimasTitle">Principais do dia</h2><span class="sec-sub" id="ultimasSub">só 9 aqui — o resto nos carrosséis por categoria, sem repetir os destaques do topo</span></div>
         <div class="grid" id="newsGrid"></div>
         <div class="noresult" id="noresult">Nenhuma notícia encontrada com essa busca. Tenta outra palavra ou volta para o Início.</div>
       </section>
@@ -2363,7 +2363,7 @@ function paintGrids(filtroAtual){
     fakeGrid.innerHTML = FAKE_ORDER.filter(function(id){ return ARTICLES[id] && DESTAQUES_TOPO.indexOf(id) === -1 && PRINCIPAIS.indexOf(id) === -1; }).map(cardHTML).join('');
     topics.hidden = false;
     title.textContent = 'Principais do dia';
-    sub.textContent = 'só 10 aqui — o resto nos carrosséis por categoria, sem repetir os destaques do topo';
+    sub.textContent = 'só 9 aqui — o resto nos carrosséis por categoria, sem repetir os destaques do topo';
   } else {
     newsGrid.innerHTML = ORDER.concat(Object.keys(ARTICLES)).filter(function(id,i,arr){ return ARTICLES[id] && ARTICLES[id].cat===filtroAtual && arr.indexOf(id)===i; }).map(cardHTML).join('');
     fakeGrid.className = 'grid';
