@@ -2301,7 +2301,7 @@
           '<div class="meta"><span>' + a.date + '</span><span>Ler a notícia →</span></div></div></a>';
       }
 // ===== Página principal enxuta =====
-// No maximo 10 principais na grade de cima; embaixo, o restante
+// No maximo 9 principais na grade de cima; embaixo, o restante
 // separado por categoria, cada uma num carrossel de 4 por vez
 // (Politica, Geral, Futebol, Esporte, Saude, Curiosidades e E Fake?).
 // Destaque do topo e principal nao repetem nos carrosseis.
@@ -2313,7 +2313,7 @@ Object.assign(ARTICLES, {"deltan-fux-dino-diplomacao": {"slug": "fux-suspende-li
 var DESTAQUES_TOPO = ["gravata-camara-sp", "mendonca-tornozeleira-auditor", "vetos-congresso-judiciario-armas", "psg-campeao-mamelodi-2x0", "fake-saidinha-natal"];
 var PRINCIPAIS = ["camara-verba-32-mil-2026", "limite-7-mil-banco-central-2026", "radares-escondidos-pl-8085-2026", "mpox-nota-493-2026", "fila-cancer-sus-sp-2026", "nota-fiscal-ibs-cbs-2026", "robo-humanoide-china-2026", "ursinho-panda-ia-2026", "deltan-fux-tse-2026", "rio-tiete-salto-2026", "escala-5x2-horas-extras-2026", "bets-supermercados-2026", "pix-imposto-2027", "cide-digital-plataformas", "pix-bloqueio-72h"].concat(['virus-android-altera-pix', 'palmeiras-ferroviaria-1x1-final', 'pec-reeleicao-prefeitos-14-anos', 'memorando-trump-burnham-vazamento', 'deltan-fux-dino-diplomacao', 'mpox-sp-segunda-morte-2026','veto-pl-biblia','master-dino-vista','fux-gilmar-andrei-2026','eua-russia-ucrania','stf-escala-5x2-resultado-final','g20-lula-comercio-arma','proteger-conta-govbr','linha-9-8-falha-cabo','caso-master-fux-chefe-pf','ipva-2027-descontos','xuxa-novas-datas','rio-instituto-iter','brasil-china-174-bilhoes','sao-paulo-11-49-pontos','corinthians-risco-6-pontos-fifa','cleitinho-samba-bh'])
   .filter(function(id, i, arr){ return ARTICLES[id] && arr.indexOf(id) === i && DESTAQUES_TOPO.indexOf(id) === -1; })
-  .slice(0, 10); // no maximo 10 nos Principais; o restante vai para os carrosseis por categoria
+  .slice(0, 9); // no maximo 9 nos Principais; o restante vai para os carrosseis por categoria
 var TOPIC_SECTIONS = [
   { cat:'politica',     title:'Política',          sub:'governo, Congresso e Supremo' },
   { cat:'geral',        title:'Geral',             sub:'cidade, economia e o dia a dia' },
