@@ -52,9 +52,9 @@
             "https://www.tiktok.com/@acontpboatm",
             "https://www.facebook.com/profile.php?id=61597283650954"
           ],
-          "publishingPrinciples": "https://aconteceuconfere.com.br/#/sobre",
-          "correctionsPolicy": "https://aconteceuconfere.com.br/#/sobre",
-          "ethicsPolicy": "https://aconteceuconfere.com.br/#/sobre"
+          "publishingPrinciples": "https://aconteceuconfere.com.br/sobre/",
+          "correctionsPolicy": "https://aconteceuconfere.com.br/sobre/",
+          "ethicsPolicy": "https://aconteceuconfere.com.br/sobre/"
         }
       ]
     }
@@ -797,7 +797,7 @@
     <div class="topstrip">
       <div class="wrap">
         <span><strong id="dataHoje">Sexta-feira, 18 de dezembro de 2026</strong> · São Paulo, Brasil</span>
-        <span class="top-links" aria-label="Páginas do site"><a href="#/sobre">Sobre</a><a href="#/contato">Contato</a><a href="#/privacidade">Privacidade</a></span>
+        <span class="top-links" aria-label="Páginas do site"><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/privacidade/">Privacidade</a></span>
       </div>
     </div>
 
@@ -1464,11 +1464,10 @@
             <li><a href="#/achadinhos">Achadinhos — talvez você se interesse</a></li>
             <li><button type="button" data-goto="confere">Como a gente confere</button></li>
             <li><button type="button" data-goto="quiz">Teste: é fake ou não é?</button></li>
-            <li><a href="#/postar">Postar notícia</a></li>
-<li><a href="#/sobre">Sobre nós</a></li>
-            <li><a href="#/contato">Contato</a></li>
-            <li><a href="#/privacidade">Política de Privacidade</a></li>
-            <li><a href="#/termos">Termos de Uso</a></li>
+<li><a href="/sobre/">Sobre nós</a></li>
+            <li><a href="/contato/">Contato</a></li>
+            <li><a href="/privacidade/">Política de Privacidade</a></li>
+            <li><a href="/termos/">Termos de Uso</a></li>
           </ul>
         </div>
       </div>
@@ -1499,6 +1498,9 @@
     </aside>
 
 
+<script>
+      (function(){var m=location.hash.match(/^#\/noticia\/([a-z0-9-]+)/);if(m){location.replace('/noticia/'+m[1]+'/');return;}var p=location.hash.match(/^#\/(sobre|contato|privacidade|termos|cookies)\/?$/);if(p){location.replace('/'+p[1]+'/');}})();
+    </script>
     <script>
       // Duplicate ticker content for a seamless loop
       (function(){ var t=document.getElementById('tickerTrack'); t.innerHTML += t.innerHTML; })();
@@ -2305,8 +2307,8 @@
 
       function cardHTML(id){
         var a = ARTICLES[id];
-        return '<a class="card" data-cat="' + a.cat + '" data-title="' + a.title.toLowerCase() + ' ' + CAT_LABEL[a.cat].toLowerCase() + '" href="#/noticia/' + a.slug + '">' +
-          '<span class="card-media"><img src="' + a.img + '" alt="' + a.alt + '" loading="lazy" />' + stampHTML(a) + '</span>' +
+        return '<a class="card" data-cat="' + a.cat + '" data-title="' + a.title.toLowerCase() + ' ' + (CAT_LABEL[a.cat]||'Notícias').toLowerCase() + '" href="/noticia/' + a.slug + '/">' +
+          '<span class="card-media"><img src="' + a.img + '" alt="' + (a.alt || a.title) + '" loading="lazy" />' + stampHTML(a) + '</span>' +
           '<div class="cbody"><div class="card-tags"><span class="kicker ' + (a.cls || '') + '">' + a.kicker + '</span>' +
           (a.verdict ? '<span class="stamp ' + (a.verdictCls || 'fake') + '">' + a.verdict + '</span>' : '') + '</div>' +
           '<h3>' + a.title + '</h3><p>' + a.excerpt + '</p>' +
@@ -2427,7 +2429,7 @@ document.addEventListener('click', function(e){
 })();
       document.getElementById('blogList').innerHTML = ['opiniao','anatomia'].map(function(id){
         var a = ARTICLES[id];
-        return '<a class="bpost" data-cat="blog" data-title="' + a.title.toLowerCase() + '" href="#/noticia/' + a.slug + '">' +
+        return '<a class="bpost" data-cat="blog" data-title="' + a.title.toLowerCase() + '" href="/noticia/' + a.slug + '/">' +
           '<span class="kicker ' + (a.cls || '') + '">' + a.kicker + '</span><h3>' + a.title + '</h3><p>' + a.excerpt + '</p>' +
           '<div class="meta"><span>' + a.date + '</span><span>Ler o texto →</span></div></a>';
       }).join('');
@@ -2437,7 +2439,7 @@ document.addEventListener('click', function(e){
         sobre: { title:'Sobre o Aconteceu, Confere?', body:
           '<p>O <strong>Aconteceu, Confere?</strong> é um portal brasileiro de notícias e blog feito para quem recebe informação o dia inteiro no celular — e quer saber o que é verdade antes de compartilhar. Nosso lema é simples: <strong>aconteceu virou notícia</strong>, mas só depois de conferir.</p>' +
           '<h2>Quem é o responsável pelo site</h2>' +
-          '<p>A responsável editorial e pelo conteúdo do <strong>Aconteceu, Confere?</strong> é a <strong>Equipe Aconteceu, Confere?</strong>. É ela quem decide as pautas, confere as fontes, aprova cada matéria antes da publicação e responde pelas correções. Para falar com a equipe, use a página de <a href="#/contato">Contato</a> ou o e-mail <a href="mailto:aconteceuconfere@gmail.com">aconteceuconfere@gmail.com</a>.</p>' +
+          '<p>A responsável editorial e pelo conteúdo do <strong>Aconteceu, Confere?</strong> é a <strong>Equipe Aconteceu, Confere?</strong>. É ela quem decide as pautas, confere as fontes, aprova cada matéria antes da publicação e responde pelas correções. Para falar com a equipe, use a página de <a href="/contato/">Contato</a> ou o e-mail <a href="mailto:aconteceuconfere@gmail.com">aconteceuconfere@gmail.com</a>.</p>' +
           '<h2>Nossa equipe de repórteres virtuais</h2>' +
           '<p>Para apresentar as checagens de um jeito leve e fácil de reconhecer, criamos uma equipe de <strong>repórteres virtuais</strong> — personagens gerados por computador, identificados como virtuais em todas as matérias em que aparecem. Eles <strong>não são jornalistas reais</strong> e não assinam as notícias: a redação e a revisão do conteúdo são da Equipe Aconteceu, Confere?, que também responde pelo que é publicado.</p>' +
           '<ul>' +
@@ -2452,17 +2454,17 @@ document.addEventListener('click', function(e){
           '<h2>Política de correções</h2>' +
           '<p>Errou, a gente corrige — na mesma página da notícia, sem esconder. Funciona assim:</p>' +
           '<ul>' +
-          '<li>Encontrou um erro de fato, nome, número, data ou fonte? Avise pela página de <a href="#/contato">Contato</a> ou pelo e-mail <a href="mailto:aconteceuconfere@gmail.com">aconteceuconfere@gmail.com</a>, com o link da matéria.</li>' +
+          '<li>Encontrou um erro de fato, nome, número, data ou fonte? Avise pela página de <a href="/contato/">Contato</a> ou pelo e-mail <a href="mailto:aconteceuconfere@gmail.com">aconteceuconfere@gmail.com</a>, com o link da matéria.</li>' +
           '<li>Confirmado o erro, corrigimos o texto na própria página e acrescentamos uma <strong>nota de correção</strong> dizendo o que mudou e em que data.</li>' +
           '<li>Se a correção mudar o veredito de uma checagem, o carimbo e a explicação são atualizados junto, com a nota de correção visível.</li>' +
           '<li>Erro de digitação que não muda o sentido pode ser corrigido sem nota. Erro relevante nunca é apagado em silêncio.</li>' +
           '</ul>' +
-          '<h2>Publicidade e afiliados</h2><p>O site se mantém com publicidade e links de afiliado da <strong>Shopee</strong> e do <strong>TikTok Shop</strong> (loja Achadinhos Akasa e sua), sempre identificados como publicidade. Comprando por esses links, você não paga nada a mais. Anúncio nunca decide pauta nem veredito de checagem. Veja também a nossa <a href="#/privacidade">Política de Privacidade</a>.</p>' },
+          '<h2>Publicidade e afiliados</h2><p>O site se mantém com publicidade e links de afiliado da <strong>Shopee</strong> e do <strong>TikTok Shop</strong> (loja Achadinhos Akasa e sua), sempre identificados como publicidade. Comprando por esses links, você não paga nada a mais. Anúncio nunca decide pauta nem veredito de checagem. Veja também a nossa <a href="/privacidade/">Política de Privacidade</a>.</p>' },
         contato: { title:'Contato', body:
           '<p>Quer mandar uma sugestão de pauta, pedir uma correção, denunciar uma fake news que está circulando ou falar sobre publicidade e privacidade? Fala com a gente — quem responde é a <strong>Equipe Aconteceu, Confere?</strong>.</p>' +
           '<h2>Responsável pelo site</h2><p><strong>Equipe Aconteceu, Confere?</strong>, responsável editorial pelo Aconteceu, Confere?.</p>' +
           '<h2>E-mail</h2><p><a href="mailto:aconteceuconfere@gmail.com">aconteceuconfere@gmail.com</a></p>' +
-          '<p>Para correção, mande o link da matéria e o que está errado (veja a nossa política de correções na página <a href="#/sobre">Sobre</a>). Para pedir a checagem de uma mensagem suspeita, mande o texto ou o link aqui — sem encaminhar o boato para outras pessoas. Para assuntos de privacidade e dos seus dados (LGPD), use o mesmo e-mail, com o assunto “Privacidade”.</p>' +
+          '<p>Para correção, mande o link da matéria e o que está errado (veja a nossa política de correções na página <a href="/sobre/">Sobre</a>). Para pedir a checagem de uma mensagem suspeita, mande o texto ou o link aqui — sem encaminhar o boato para outras pessoas. Para assuntos de privacidade e dos seus dados (LGPD), use o mesmo e-mail, com o assunto “Privacidade”.</p>' +
           '<p><strong>Aviso de segurança:</strong> a gente nunca pede senha, código de verificação, dados de cartão ou pagamento por e-mail ou mensagem. Recebeu algo assim em nosso nome? É golpe — não clique e avise a gente.</p>' +
           '<h2>Redes sociais</h2><ul>' +
           '<li>YouTube: <a href="https://www.youtube.com/@AconteceuConfere" target="_blank" rel="noopener">@AconteceuConfere</a></li>' +
@@ -2520,12 +2522,12 @@ document.addEventListener('click', function(e){
           '<h2>Segurança e crianças</h2>' +
           '<p>Adotamos medidas razoáveis para proteger os poucos dados que tratamos (acesso restrito ao e-mail do site e conexão segura HTTPS). O site é de notícias gerais e não é dirigido a crianças; não coletamos dados de crianças de forma consciente.</p>' +
           '<h2>Mudanças nesta política</h2>' +
-          '<p>Se esta política mudar — por exemplo, quando os anúncios do Google AdSense forem ativados — atualizamos esta página e a data no topo. Vale sempre a versão publicada aqui. Veja também as páginas <a href="#/sobre">Sobre</a> e <a href="#/contato">Contato</a>.</p>' },
+          '<p>Se esta política mudar — por exemplo, quando os anúncios do Google AdSense forem ativados — atualizamos esta página e a data no topo. Vale sempre a versão publicada aqui. Veja também as páginas <a href="/sobre/">Sobre</a> e <a href="/contato/">Contato</a>.</p>' },
         termos: { title:'Termos de Uso', body:
           '<p>Última atualização: 21 de dezembro de 2026. Ao usar o <strong>Aconteceu, Confere?</strong> (aconteceuconfere.com.br), você concorda com estes termos simples.</p>' +
           '<h2>Uso do conteúdo</h2><p>As notícias são informativas, escritas com nossas palavras a partir de fontes citadas em cada matéria. Você pode compartilhar os links das matérias. Não copie textos, capas e vídeos inteiros para republicar como se fossem seus.</p>' +
           '<h2>Correções e limites</h2><p>Conferimos as fontes antes de publicar, mas erro pode acontecer: avise pelo e-mail <a href="mailto:aconteceuconfere@gmail.com">aconteceuconfere@gmail.com</a> que corrigimos na própria página, com nota de correção. Em temas de saúde, o conteúdo não substitui orientação de profissional.</p>' +
-          '<h2>Publicidade e links externos</h2><p>Links de afiliado e anúncios são identificados como publicidade. Ao clicar em link externo, valem as regras e a privacidade daquele site. Veja a nossa <a href="#/privacidade">Política de Privacidade</a>.</p>' +
+          '<h2>Publicidade e links externos</h2><p>Links de afiliado e anúncios são identificados como publicidade. Ao clicar em link externo, valem as regras e a privacidade daquele site. Veja a nossa <a href="/privacidade/">Política de Privacidade</a>.</p>' +
           '<h2>Cookies</h2><p>Usamos cookies e tecnologias parecidas conforme a Política de Privacidade. Você pode aceitar ou recusar no aviso de cookies; recusar não impede a leitura das notícias.</p>' }
       };
 
@@ -2845,10 +2847,10 @@ document.addEventListener('click', function(e){
       // ilustrativa de banco livre de direitos — nunca foto do fato, salvo
       // quando a própria matéria creditar a fonte na legenda.
       function photoCaption(a){
-        if(a.imgCredit) return a.alt + '. ' + a.imgCredit;
+        var altText = a.alt || a.title; if(a.imgCredit) return altText + '. ' + a.imgCredit;
         var created = /^(assets\/(boato|fake-pix-imposto-nikolas|fake-senado-girao-braga|natal-compras-celular))/.test(a.img)
-          || /^Ilustra/.test(a.alt);
-        return a.alt + '. ' + (created
+          || /^Ilustra/.test(altText);
+        return altText + '. ' + (created
           ? 'Imagem ilustrativa criada para o Aconteceu, Confere? — não é foto do fato noticiado.'
           : 'Foto ilustrativa de banco de imagens livre de direitos, escolhida pela redação — não é foto do fato noticiado.');
       }
@@ -2856,7 +2858,7 @@ document.addEventListener('click', function(e){
         var a = ARTICLES[id];
         stopReading();
         currentArticleData = a;
-        setPageMeta(a.title + ' — Aconteceu, Confere?', a.excerpt, '#/noticia/' + a.slug);
+        setPageMeta(a.title + ' — Aconteceu, Confere?', a.excerpt, 'noticia/' + a.slug + '/');
         var crumbCat = document.getElementById('artCrumbCat');
         crumbCat.textContent = CAT_LABEL[a.cat];
         crumbCat.href = '#/editoria/' + a.cat;
@@ -2884,7 +2886,7 @@ document.addEventListener('click', function(e){
           if(a.presenterName) document.getElementById('artPresenterName').textContent = a.presenterName;
           document.getElementById('artPresenterText').textContent = '“' + a.presenter + '”';
         } else { presenterBox.hidden = true; }
-        var img = document.getElementById('artImg'); img.src = a.img; img.alt = a.alt;
+        var img = document.getElementById('artImg'); img.src = a.img; img.alt = a.alt || a.title;
         document.getElementById('artCaption').textContent = photoCaption(a);
         var body = document.getElementById('artBody'); body.innerHTML = '';
         a.body.forEach(function(par){ if(par.indexOf('IMG::')===0){ var parts=par.slice(5).split('|'); var fig=document.createElement('figure'); fig.style.margin='18px 0'; var im=document.createElement('img'); im.src=parts[0]; im.alt=parts[1]||''; im.loading='lazy'; im.style.width='100%'; im.style.borderRadius='10px'; fig.appendChild(im); if(parts[1]){ var cap=document.createElement('figcaption'); cap.textContent=parts[1]; cap.style.fontSize='14px'; cap.style.color='#555'; cap.style.marginTop='6px'; fig.appendChild(cap); } body.appendChild(fig); return; } var el = document.createElement('p'); el.textContent = par; body.appendChild(el); });
@@ -2915,7 +2917,7 @@ document.addEventListener('click', function(e){
             'Esta notícia foi escrita pela redação do Aconteceu, Confere? a partir de: ' +
             sources.map(function(s){ return '<a href="' + s.url + '" target="_blank" rel="noopener">' + s.name + '</a>'; }).join(' · ') + '. ' +
             'Publicada em ' + a.date + '.' + (a.updated ? ' Atualizada em ' + a.updated + '.' : '') +
-            ' Achou algum erro? <a href="#/contato">Avise a gente</a> que a gente corrige.';
+            ' Achou algum erro? <a href="/contato/">Avise a gente</a> que a gente corrige.';
         } else { src.hidden = true; }
         // Talvez você se interesse: primeiro da mesma editoria, depois as mais novas
         var related = ORDER.concat(FAKE_ORDER, ['opiniao','anatomia']).filter(function(x, i, arr){ return x !== id && arr.indexOf(x) === i; })
@@ -3636,23 +3638,52 @@ var visible = 0, visibleNews = 0, visibleFake = 0;
       schedulePop();
     </script>
 
-    <!-- Aviso de cookies: aceitar/recusar sem bloquear a leitura -->
-    <div id="cookieConsent" role="dialog" aria-label="Aviso de cookies" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#0b1f3a;color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:17px;line-height:1.45">
-      <strong style="display:block;font-size:19px;margin-bottom:6px">A gente usa cookies</strong>
-      <span>Usamos cookies para o site funcionar, medir audiência e mostrar anúncios. Você pode aceitar ou recusar — recusar não impede ler as notícias. Veja a <a href="#/privacidade" style="color:#7dd3fc;text-decoration:underline">Política de Privacidade</a> e os <a href="#/termos" style="color:#7dd3fc;text-decoration:underline">Termos de Uso</a>.</span>
-      <div style="display:flex;gap:10px;margin-top:12px">
-        <button id="cookieAccept" type="button" style="flex:1;min-height:52px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-size:18px;font-weight:700;cursor:pointer">Aceitar</button>
-        <button id="cookieDecline" type="button" style="flex:1;min-height:52px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:18px;font-weight:700;cursor:pointer">Recusar</button>
+    <!-- Aviso de cookies estilo AdOpt: aceitar/rejeitar/minhas opções, sem bloquear leitura -->
+    <style>
+      #cookieConsent{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#222;border-radius:18px;padding:20px 22px;box-shadow:0 10px 36px rgba(0,0,0,.32);font-size:17px;line-height:1.45}
+      #cookieConsent .ck-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+      #cookieConsent .ck-title{color:#e67e00;font-weight:800;font-size:20px}
+      #cookieConsent .ck-brand{color:#e67e00;font-weight:700}
+      #cookieConsent .ck-box{border:1px solid #999;border-radius:8px;padding:12px 14px;margin:12px 0}
+      #cookieConsent .ck-links a{color:#e67e00;font-weight:700;text-decoration:none}
+      #cookieConsent .ck-actions{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+      #cookieConsent button{min-height:52px;border-radius:999px;font-size:17px;font-weight:700;cursor:pointer;padding:0 22px}
+      #cookieOptionsBtn{border:0;background:transparent;color:#222;padding:0 6px}
+      #cookieDecline{flex:1;border:2px solid #333;background:#fff;color:#222}
+      #cookieAccept{flex:1;border:0;background:#ffb300;color:#222}
+      #cookiePrefs{margin-top:14px;border-top:1px solid #ddd;padding-top:12px}
+      #cookiePrefs label{display:flex;justify-content:space-between;gap:14px;padding:10px 0;font-weight:700}
+      #cookiePrefs small{display:block;font-weight:400;color:#555}
+      #cookiePrefs input{width:26px;height:26px;flex:0 0 26px}
+      #cookieSave{width:100%;border:0;background:#0b1f3a;color:#fff;margin-top:8px}
+    </style>
+    <div id="cookieConsent" role="dialog" aria-label="Controle sua privacidade" hidden>
+      <div class="ck-head"><span class="ck-title">Controle sua privacidade</span><span class="ck-brand">Aconteceu, Confere?</span></div>
+      <p>Nosso site usa cookies para melhorar a navegação.</p>
+      <div class="ck-box">Usamos cookies para compartilhar dados de análise, publicidade, dados de usuários e personalização de anúncios com o Google.</div>
+      <p class="ck-links"><a href="/privacidade/">Política de Privacidade</a> - <a href="/cookies/">Política de Cookies</a> - <a href="/termos/">Termos de uso</a></p>
+      <div id="cookiePrefs" hidden>
+        <label><span>Necessários<small>Para o site funcionar. Sempre ativos.</small></span><input type="checkbox" checked disabled></label>
+        <label><span>Análise<small>Medir audiência e melhorar as matérias.</small></span><input id="cookieAnalytics" type="checkbox"></label>
+        <label><span>Publicidade<small>Anúncios personalizados do Google e parceiros.</small></span><input id="cookieAds" type="checkbox"></label>
+        <button id="cookieSave" type="button">Salvar minhas opções</button>
+      </div>
+      <div class="ck-actions">
+        <button id="cookieOptionsBtn" type="button">Minhas opções</button>
+        <button id="cookieDecline" type="button">Rejeitar</button>
+        <button id="cookieAccept" type="button">Aceitar</button>
       </div>
     </div>
     <script>
       (function(){
-        var KEY='ac-cookie-consent';
+        var KEY='ac-cookie-consent-v2';
         var box=document.getElementById('cookieConsent');
         try{ if(!localStorage.getItem(KEY)) box.hidden=false; }catch(e){ box.hidden=false; }
-        function choose(v){ try{ localStorage.setItem(KEY,v); }catch(e){} box.hidden=true; }
-        document.getElementById('cookieAccept').addEventListener('click',function(){choose('aceito');});
-        document.getElementById('cookieDecline').addEventListener('click',function(){choose('recusado');});
+        function choose(v){ try{ localStorage.setItem(KEY,JSON.stringify(v)); localStorage.setItem('ac-cookie-consent',v.publicidade?'aceito':'recusado'); }catch(e){} box.hidden=true; }
+        document.getElementById('cookieAccept').addEventListener('click',function(){choose({necessarios:true,analise:true,publicidade:true});});
+        document.getElementById('cookieDecline').addEventListener('click',function(){choose({necessarios:true,analise:false,publicidade:false});});
+        document.getElementById('cookieOptionsBtn').addEventListener('click',function(){var p=document.getElementById('cookiePrefs');p.hidden=!p.hidden;});
+        document.getElementById('cookieSave').addEventListener('click',function(){choose({necessarios:true,analise:document.getElementById('cookieAnalytics').checked,publicidade:document.getElementById('cookieAds').checked});});
       })();
     </script>
   </body>
