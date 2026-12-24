@@ -1,0 +1,27 @@
+/* Barra curtir/não curtir/comentar — igual à foto: pílula branca com sombra */
+.ac-engage{margin:34px 0 10px;font-family:Archivo,system-ui,sans-serif}
+.ac-pill{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #e4e7ec;border-radius:999px;box-shadow:0 6px 22px rgba(16,24,40,.16);padding:6px 10px;max-width:100%;flex-wrap:wrap}
+.ac-pill button{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;cursor:pointer;font:inherit;font-weight:700;font-size:17px;color:#101828;min-height:48px;padding:6px 12px;border-radius:999px}
+.ac-pill button:hover{background:#f2f4f7}
+.ac-pill button[aria-pressed="true"]{background:#0b1f3a;color:#fff}
+.ac-pill button svg{width:24px;height:24px;flex:0 0 24px}
+.ac-pill .sep{width:1px;height:28px;background:#e4e7ec}
+.ac-share{position:relative}
+.ac-menu{position:absolute;right:0;bottom:58px;background:#fff;border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 12px 32px rgba(16,24,40,.22);padding:8px;min-width:240px;z-index:50}
+.ac-menu a,.ac-menu button{display:flex;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;color:#101828;text-decoration:none;font-weight:700;font-size:16px;background:transparent;border:0;cursor:pointer;text-align:left;font-family:inherit}
+.ac-menu a:hover,.ac-menu button:hover{background:#f2f4f7}
+.ac-comments{margin-top:26px;border-top:2px solid #eaecf0;padding-top:20px}
+.ac-comments h2{font-size:26px;margin:0 0 6px;color:#101828}
+.ac-comments .hint{color:#475467;font-size:16px;margin:0 0 16px}
+.ac-fb{display:inline-flex;align-items:center;gap:9px;background:#1877f2;color:#fff!important;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 20px;margin:0 0 20px;font-size:16px}
+.ac-form{display:grid;gap:10px;margin-bottom:22px}
+.ac-form input,.ac-form textarea{font:inherit;font-size:17px;padding:13px 15px;border:1.5px solid #d0d5dd;border-radius:12px;width:100%;box-sizing:border-box;background:#fff;color:#101828}
+.ac-form button{justify-self:start;background:#0b1f3a;color:#fff;border:0;border-radius:999px;padding:13px 26px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;min-height:52px}
+.ac-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ac-msg{font-weight:700;color:#b42318;min-height:1.2em;margin:0}
+.ac-list{display:grid;gap:14px}
+.ac-item{background:#f9fafb;border:1px solid #eaecf0;border-radius:14px;padding:14px 16px}
+.ac-item b{color:#101828}
+.ac-item time{color:#667085;font-size:14px;margin-left:8px}
+.ac-item p{margin:6px 0 0;font-size:17px;color:#1d2939;overflow-wrap:anywhere}
+.ac-empty{color:#475467;font-size:16px}
