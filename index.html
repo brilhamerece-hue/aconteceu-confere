@@ -791,7 +791,7 @@
         .breadcrumb{ font-size:.95rem; }
       }
     </style>
-  </head>
+  <link rel="stylesheet" href="/engajamento.css"></head>
   <body>
 
     <div class="topstrip">
@@ -1126,6 +1126,7 @@
         <div class="article-body" id="artBody"></div>
         <div class="art-products" id="artProducts" hidden></div>
         <div class="source-box" id="artSource" hidden></div>
+        <div class="ac-engage" data-ac-engage id="artEngage"></div>
         <a class="back-home" href="#/">← Voltar para a página inicial</a>
         <section class="related" aria-label="Talvez você se interesse">
           <div class="sec-head"><h2>Talvez você se interesse</h2><span class="sec-sub">outras notícias para continuar lendo</span></div>
@@ -2859,6 +2860,7 @@ document.addEventListener('click', function(e){
         stopReading();
         currentArticleData = a;
         setPageMeta(a.title + ' — Aconteceu, Confere?', a.excerpt, 'noticia/' + a.slug + '/');
+        var eng=document.getElementById('artEngage'); if(eng){eng.dataset.slug=a.slug; eng.dataset.pronto=''; if(window.acEngajamento) window.acEngajamento();}
         var crumbCat = document.getElementById('artCrumbCat');
         crumbCat.textContent = CAT_LABEL[a.cat];
         crumbCat.href = '#/editoria/' + a.cat;
@@ -3686,5 +3688,6 @@ var visible = 0, visibleNews = 0, visibleFake = 0;
         document.getElementById('cookieSave').addEventListener('click',function(){choose({necessarios:true,analise:document.getElementById('cookieAnalytics').checked,publicidade:document.getElementById('cookieAds').checked});});
       })();
     </script>
+  <script src="/engajamento.js" defer></script>
   </body>
 </html>
