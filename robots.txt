@@ -1,3 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
+Disallow: /videos/
+Disallow: /capas-hd/
+Disallow: /*.b64.txt$
+
 Sitemap: https://aconteceuconfere.com.br/sitemap.xml
